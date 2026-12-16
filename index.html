@@ -1,0 +1,127 @@
+Index
+ · HTML
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>رفيق المسلم | My Islamic Companion</title>
+  <meta name="theme-color" content="#0b4a36">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<!-- ===== Header: mosque skyline + next prayer countdown ===== -->
+<header class="hero">
+  <div class="hero-top">
+    <h1 id="appTitle">رفيق المسلم</h1>
+    <div class="hero-actions">
+      <button id="langBtn" class="chip" aria-label="Language">EN</button>
+      <button id="installBtn" class="chip gold install-trigger">⬇ <span data-i18n="install">تثبيت</span></button>
+    </div>
+  </div>
+  <div class="next-box">
+    <div class="next-label"><span data-i18n="nextPrayer">الصلاة القادمة</span>: <b id="nextName">—</b></div>
+    <div class="countdown" id="countdown">--:--:--</div>
+    <div class="city-line" id="cityLine"></div>
+  </div>
+  <!-- Mosque silhouette (inline SVG) -->
+  <svg class="mosque" viewBox="0 0 600 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#f7f3e6">
+      <rect x="0" y="100" width="600" height="20"/>
+      <path d="M230 100V70a70 70 0 0 1 140 0v30z"/><rect x="296" y="14" width="8" height="14"/>
+      <circle cx="300" cy="12" r="6" fill="#d4af37"/>
+      <path d="M160 100V62a30 30 0 0 1 50 0v38z" opacity=".9"/><path d="M390 100V62a30 30 0 0 1 50 0v38z" opacity=".9"/>
+      <rect x="70" y="30" width="16" height="70"/><path d="M68 30h20l-10-22z"/>
+      <rect x="514" y="30" width="16" height="70"/><path d="M512 30h20l-10-22z"/>
+      <rect x="40" y="72" width="40" height="28" opacity=".8"/><rect x="520" y="72" width="40" height="28" opacity=".8"/>
+    </g>
+  </svg>
+</header>
+ 
+<main>
+  <!-- ===== Azkar ===== -->
+  <section id="tab-azkar" class="tab active">
+    <div class="seg">
+      <button id="segMorning" class="active" data-i18n="morning">أذكار الصباح</button>
+      <button id="segEvening" data-i18n="evening">أذكار المساء</button>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="toolbar">
+      <span id="progressText"></span>
+      <button id="resetAzkar" class="link" data-i18n="reset">إعادة الضبط</button>
+    </div>
+    <div id="azkarList"></div>
+  </section>
+ 
+  <!-- ===== Prayer times ===== -->
+  <section id="tab-prayer" class="tab">
+    <form id="searchForm" class="search">
+      <input id="cityInput" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="ابحث عن مدينة…">
+      <button type="submit" class="btn" data-i18n="search">بحث</button>
+    </form>
+    <button id="geoBtn" class="link" data-i18n="useLocation">📍 استخدم موقعي الحالي</button>
+    <ul id="results" class="results"></ul>
+    <div id="status" class="status"></div>
+    <div class="date-line" id="dateLine"></div>
+    <div id="prayerGrid" class="prayer-grid"></div>
+    <label class="field">
+      <span data-i18n="method">طريقة الحساب</span>
+      <select id="methodSel"></select>
+    </label>
+    <p class="note" data-i18n="dataNote"></p>
+  </section>
+ 
+  <!-- ===== Settings ===== -->
+  <section id="tab-settings" class="tab">
+    <label class="switch-row">
+      <span data-i18n="adhanOn">تفعيل تنبيهات الأذان</span>
+      <input type="checkbox" id="adhanToggle">
+    </label>
+    <label class="switch-row">
+      <span data-i18n="voiceOn">نطق الرسالة صوتياً مع التنبيه</span>
+      <input type="checkbox" id="voiceToggle">
+    </label>
+    <button id="installBtn2" class="btn wide install-trigger" data-i18n="installFull">📲 تحميل التطبيق على الهاتف</button>
+    <button id="testBtn" class="btn wide" data-i18n="testAdhan">🔔 تجربة التنبيه</button>
+    <p class="note" data-i18n="bgNote"></p>
+    <p class="note" data-i18n="installNote"></p>
+  </section>
+</main>
+ 
+<!-- Bottom navigation -->
+<nav class="bottom-nav">
+  <button data-tab="azkar" class="active"><i>☪</i><span data-i18n="navAzkar">الأذكار</span></button>
+  <button data-tab="prayer"><i>🕌</i><span data-i18n="navPrayer">الصلاة</span></button>
+  <button data-tab="settings"><i>⚙</i><span data-i18n="navSettings">الإعدادات</span></button>
+</nav>
+ 
+<!-- Adhan popup -->
+<div id="adhanModal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="star">✦</div>
+    <h2 id="adhanTitle"></h2>
+    <p id="adhanMsg"></p>
+    <button id="adhanStop" class="btn wide" data-i18n="stop">إيقاف</button>
+  </div>
+</div>
+<!-- Install help popup (shown when the browser has no one-tap install) -->
+<div id="installModal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="star">📲</div>
+    <h2 data-i18n="installFull">تحميل التطبيق على الهاتف</h2>
+    <ol id="installSteps" class="steps"></ol>
+    <button id="installClose" class="btn wide" data-i18n="close">إغلاق</button>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+ 
+<script src="script.js"></script>
+</body>
+</html>

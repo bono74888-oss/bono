@@ -1,0 +1,106 @@
+
+/* style.css — green / gold / ivory Islamic theme, RTL-first, responsive */
+:root {
+  --green: #0b4a36; --green2: #12664a; --gold: #d4af37; --gold-soft: #f1e2a6;
+  --ivory: #fbf8ee; --ink: #1c2b24; --muted: #5d6f66; --card: #ffffff; --line: #e6dfc6;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='.28' stroke-width='1'%3E%3Cpath d='M30 4l8 14 16-2-6 15 10 12-16 2-4 15-8-12-8 12-4-15-16-2 10-12-6-15 16 2z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Cairo', system-ui, sans-serif; color: var(--ink); background: var(--ivory);
+  background-image: var(--pattern); background-size: 60px; min-height: 100vh;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+ 
+/* ---- Hero ---- */
+.hero {
+  position: relative; overflow: hidden; color: #fff; text-align: center;
+  background: linear-gradient(160deg, var(--green) 0%, var(--green2) 100%);
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 120px;
+}
+.hero::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); background-size: 60px; opacity: .9; }
+.hero > * { position: relative; }
+.hero-top { display: flex; justify-content: space-between; align-items: center; max-width: 760px; margin: 0 auto; }
+.hero h1 { font-family: 'Amiri', serif; font-size: 1.9rem; color: var(--gold-soft); }
+.hero-actions { display: flex; gap: 8px; }
+.chip { padding: 6px 14px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold-soft); font-weight: 600; }
+.chip.gold { background: var(--gold); color: var(--green); }
+.next-box { margin-top: 14px; }
+.next-label { font-size: 1.05rem; opacity: .95; }
+.countdown { font-size: clamp(2.6rem, 11vw, 4.2rem); font-weight: 700; letter-spacing: 2px; direction: ltr; color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.city-line { opacity: .85; font-size: .95rem; }
+.mosque { position: absolute; left: 0; bottom: 0; width: 100%; height: 100px; opacity: .96; }
+ 
+/* ---- Layout ---- */
+main { max-width: 760px; margin: -26px auto 0; padding: 0 14px; position: relative; }
+.tab { display: none; } .tab.active { display: block; }
+ 
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--gold); border-radius: 14px; padding: 4px; box-shadow: 0 6px 18px rgba(11,74,54,.15); }
+.seg button { padding: 10px; border-radius: 10px; font-weight: 700; color: var(--green); }
+.seg button.active { background: var(--green); color: var(--gold-soft); }
+.progress { height: 8px; background: var(--line); border-radius: 8px; margin: 14px 0 6px; overflow: hidden; }
+.progress div { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #b8901a); transition: width .3s; }
+.toolbar { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin-bottom: 10px; }
+.link { color: var(--green2); font-weight: 600; text-decoration: underline; padding: 6px 0; }
+ 
+/* ---- Zikr card ---- */
+.zikr { background: var(--card); border: 1px solid var(--line); border-inline-start: 5px solid var(--gold); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.zikr.done { opacity: .6; border-inline-start-color: var(--green2); }
+.zikr .txt { font-family: 'Amiri', serif; font-size: 1.55rem; line-height: 2.2; direction: rtl; text-align: center; }
+.zikr .virtue { font-size: .85rem; color: var(--muted); margin-top: 6px; text-align: center; direction: rtl; }
+.zikr .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.counter { flex: 1; background: var(--green); color: #fff; border-radius: 12px; padding: 12px; font-size: 1.1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.counter:active { transform: scale(.98); }
+.counter .n { background: var(--gold); color: var(--green); border-radius: 8px; padding: 2px 12px; font-variant-numeric: tabular-nums; }
+.zikr.done .counter { background: var(--green2); }
+.icon-btn { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--gold); background: #fff; font-size: 1.3rem; }
+ 
+/* ---- Prayer ---- */
+.search { display: flex; gap: 8px; margin-bottom: 6px; }
+input[type=search], select { flex: 1; width: 100%; padding: 13px 14px; border: 1px solid var(--gold); border-radius: 12px; background: #fff; font: inherit; }
+.btn { background: var(--green); color: var(--gold-soft); padding: 12px 20px; border-radius: 12px; font-weight: 700; }
+.btn.wide { width: 100%; margin-top: 14px; }
+.results { list-style: none; padding: 0; background: #fff; border-radius: 12px; margin-top: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+.results li button { width: 100%; text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.results li button:hover { background: var(--ivory); }
+.status { min-height: 22px; margin: 8px 0; color: var(--muted); font-size: .92rem; }
+.date-line { text-align: center; color: var(--green); font-weight: 600; margin-bottom: 10px; }
+.prayer-grid { display: grid; gap: 10px; }
+.prayer { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; font-size: 1.15rem; }
+.prayer b { font-variant-numeric: tabular-nums; direction: ltr; }
+.prayer.next { background: var(--green); color: #fff; border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+.prayer.next b { color: var(--gold-soft); }
+.field { display: block; margin-top: 16px; font-weight: 600; } .field select { margin-top: 6px; }
+.note { font-size: .85rem; color: var(--muted); line-height: 1.8; margin-top: 14px; background: #fff; border: 1px dashed var(--gold); border-radius: 10px; padding: 10px 12px; }
+ 
+/* ---- Settings ---- */
+.switch-row { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 10px; font-weight: 600; }
+.switch-row input { width: 24px; height: 24px; accent-color: var(--green); }
+ 
+/* ---- Bottom nav ---- */
+.bottom-nav { position: fixed; bottom: 0; inset-inline: 0; display: flex; background: var(--green); border-top: 2px solid var(--gold); padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 20; }
+.bottom-nav button { flex: 1; padding: 8px 0; color: #cfe3d8; display: flex; flex-direction: column; align-items: center; font-size: .8rem; }
+.bottom-nav i { font-style: normal; font-size: 1.4rem; }
+.bottom-nav button.active { color: var(--gold-soft); font-weight: 700; }
+ 
+/* ---- Modal / toast ---- */
+.modal { position: fixed; inset: 0; background: rgba(5,30,22,.8); display: grid; place-items: center; z-index: 50; padding: 20px; }
+.modal[hidden], .toast[hidden], [hidden] { display: none !important; }
+.modal-card { background: var(--ivory); background-image: var(--pattern); border: 3px double var(--gold); border-radius: 22px; padding: 28px 22px; max-width: 400px; width: 100%; text-align: center; animation: pop .35s ease-out; }
+.modal-card .star { font-size: 3rem; color: var(--gold); }
+.modal-card h2 { font-family: 'Amiri', serif; color: var(--green); font-size: 1.9rem; margin: 6px 0; }
+.modal-card p { font-size: 1.15rem; line-height: 1.9; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.toast { position: fixed; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); inset-inline: 16px; margin: auto; max-width: 420px; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 12px; text-align: center; z-index: 60; }
+ 
+/* ---- English (LTR) tweaks ---- */
+html[dir=ltr] .hero h1 { font-family: 'Cairo', sans-serif; font-size: 1.5rem; }
+@media (min-width: 700px) { .zikr .txt { font-size: 1.8rem; } .prayer-grid { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+ 
+/* Install steps */
+.steps { text-align: start; padding-inline-start: 22px; line-height: 2; font-size: 1.05rem; margin: 8px 0; }
+.install-trigger { animation: none; }
